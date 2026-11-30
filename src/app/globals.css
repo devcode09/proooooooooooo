@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #090711;
+  --color-ink2: #12101b;
+  --color-card: #1c1927;
+  --color-brand: #a855f7;
+  --color-deep: #7c3aed;
+  --color-rose: #ec4899;
+  --color-blush: #f472b6;
+  --color-mute: #a1a1aa;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+body {
+  background: #090711; color: #fff; font-family: var(--font-sans);
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(168, 85, 247, 0.4); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 8px; }
+
+.glass {
+  background: rgba(28, 25, 39, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.6);
+}
+.text-gradient {
+  background: linear-gradient(90deg, #c084fc, #f472b6 60%, #ec4899);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.bg-brand-gradient { background: linear-gradient(135deg, #7c3aed, #a855f7 45%, #ec4899); }
+.btn-glow { box-shadow: 0 8px 30px -8px rgba(168, 85, 247, 0.7); }
+.btn-glow:hover { box-shadow: 0 10px 40px -6px rgba(236, 72, 153, 0.7); }
+
+.glow-border { position: relative; }
+.glow-border::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--a, 0deg), rgba(168,85,247,0.0), rgba(168,85,247,0.9), rgba(236,72,153,0.9), rgba(168,85,247,0.0) 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin-angle 6s linear infinite; opacity: 0.8;
+}
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin-angle { to { --a: 360deg; } }
+
+.bg-aurora {
+  background:
+    radial-gradient(600px 400px at 15% 10%, rgba(124, 58, 237, 0.28), transparent 60%),
+    radial-gradient(500px 400px at 85% 20%, rgba(236, 72, 153, 0.2), transparent 60%),
+    radial-gradient(700px 500px at 50% 100%, rgba(168, 85, 247, 0.16), transparent 60%);
+}
+.bg-grid {
+  background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+@keyframes floaty { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+@keyframes drift { 0% { transform: translateY(0) translateX(0); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(-120vh) translateX(30px); opacity: 0 } }
+@keyframes dash { to { stroke-dashoffset: -40; } }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.2; transform: translateY(0) } 40% { opacity: 1; transform: translateY(-3px) } }
+.float { animation: floaty 6s ease-in-out infinite; }
+.particle { position: absolute; bottom: -10px; border-radius: 9999px; background: radial-gradient(circle, rgba(244,114,182,0.9), rgba(168,85,247,0) 70%); animation: drift linear infinite; }
+.dot-blink span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 9999px; background: #c084fc; animation: blink 1.2s infinite; }
+.dot-blink span:nth-child(2) { animation-delay: 0.2s; } .dot-blink span:nth-child(3) { animation-delay: 0.4s; }
+.line-dash { stroke-dasharray: 6 8; animation: dash 2s linear infinite; }
+
+input, textarea, select { color-scheme: dark; }
+.field {
+  width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: #fff;
+  border-radius: 14px; padding: 0.75rem 1rem; font-size: 0.95rem; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.field::placeholder { color: #71717a; }
+.field:focus { border-color: #a855f7; box-shadow: 0 0 0 3px rgba(168,85,247,0.2); }
+select.field option { background: #1c1927; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .particle { display: none; }
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
